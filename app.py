@@ -13,6 +13,30 @@ st.set_page_config(
     layout="wide"
 )
 
+
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+html, body, [class*="css"] {
+    font-family: 'Poppins', sans-serif;
+}
+
+.stApp {
+    font-family: 'Poppins', sans-serif;
+}
+
+h1, h2, h3, h4, p, label, button {
+    font-family: 'Poppins', sans-serif !important;
+}
+
+[data-testid="stMetricValue"] {
+    font-family: 'Poppins', sans-serif !important;
+}
+</style>
+""", unsafe_allow_html=True)
+
+
 st.title("🩸 Haid Tracker")
 st.caption("Catatan dan perhitungan masa haid")
 
@@ -191,14 +215,11 @@ if st.button("Hitung", type="primary", use_container_width=True):
                 )
 
             else:
-                st.warning(
-                    "KD1 + B + KD2 > 15 hari"
-                )
-
                 st.markdown(
-                    "**Istihadhah penyempurna suci:** "
-                    + format_durasi(istihadhah)
+                    f"### Istihadhah penyempurna suci"
                 )
+            
+                st.subheader(format_durasi(istihadhah))
 
                 if sisa > 0:
                     st.markdown(
@@ -265,4 +286,13 @@ if st.button("Hitung", type="primary", use_container_width=True):
                 st.write(
                     "Sisa KD2:",
                     format_durasi(sisa)
+                )
+                st.write(
+                    "Perbandingan KD1 + B + KD2:",
+                    format_durasi(total)
+                )
+                
+                st.write(
+                    "Apakah melebihi 15 hari?:",
+                    "Ya" if total > batas else "Tidak"
                 )
